@@ -17,3 +17,6 @@ ghe-migrator map -i ./${REPONAME}/conflicts.csv -g ${MGUID}
 ghe-migrator import ${REPOARCH} -g ${MGUID}
 ghe-migrator audit  -g ${MGUID}
 ghe-migrator unlock -g  ${MGUID}
+
+
+ghe-migrator audit -m user -g ${MGUID} > users.csv
