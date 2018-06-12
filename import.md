@@ -11,9 +11,16 @@ echo ${REPONAME} : Migration id is : ${MGUID}
 
 ghe-migrator conflicts -g ${MGUID} >  ./${REPONAME}/conflicts.csv
   - First time it is empty. I think it create everything fresh
+  - ghe-migrator audit  -g ${MGUID}  => this should give everything as import, means create new
+  - We want LDAP users not to be created, rather mapped to LDAP.
+row 72: couldn't map "user,https://github.com/pwmorreale,https://gheldap.us01.ooa.sttgts.com/pmorreale,map": Cannot map https://github.com/pwmorreale to https://gheldap.us01.ooa.sttgts.com/pmorreale because target could not be found
+row 73: couldn't map "user,https://github.com/pwyoung,https://gheldap.us01.ooa.sttgts.com/pyoung,map": Cannot map https://github.com/pwyoung to https://gheldap.us01.ooa.sttgts.com/pyoung because target could not be found
+  - So user to be renamed. 
 
-ghe-migrator map -i ./${REPONAME}/conflicts.csv -g ${MGUID}
+#Dont do the conflict file as is - unless verified and checked
+#ghe-migrator map -i ./${REPONAME}/conflicts.csv -g ${MGUID}
  - Map LDAP with github ids
+ghe-migrator map -i mapped-rename.csv -g ${MGUID}
 ghe-migrator map -i mapped-map.csv -g ${MGUID}
  - Map error id names with a fix id names - special chars in LDAP is not allowed
 ghe-migrator map -i mapfix.csv  -g ${MGUID}
@@ -38,6 +45,8 @@ vi ./${REPONAME}/conflicts.csv
 
 
 ghe-migrator import ${REPOARCH} -g ${MGUID}
+ghe-migrator audit -s failed_import,failed_map,failed_rename,failed_merge -g ${MGUID}
+
 ghe-migrator audit  -g ${MGUID}
 ghe-migrator unlock -g  ${MGUID}
 
