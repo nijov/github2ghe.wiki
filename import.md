@@ -13,6 +13,20 @@ ghe-migrator conflicts -g ${MGUID} >  ./${REPONAME}/conflicts.csv
   - First time it is empty. I think it create everything fresh
 
 ghe-migrator map -i ./${REPONAME}/conflicts.csv -g ${MGUID}
+ - Map LDAP with github ids
+ghe-migrator map -i mapped-map.csv -g ${MGUID}
+ - Map error id names with a fix id names - special chars in LDAP is not allowed
+ghe-migrator map -i mapfix.csv  -g ${MGUID}
+
+Delete the conflict file and recheck the remaining conflicts
+rm ./${REPONAME}/conflicts.csv 
+ghe-migrator conflicts -g ${MGUID} >  ./${REPONAME}/conflicts.csv
+
+verify the conflicts file and correct the mapping
+vi ./${REPONAME}/conflicts.csv
+
+- map the remaining ids to default github ids - these ids dont have a corresponding ldap id
+ghe-migrator map -i ./${REPONAME}/conflicts.csv -g ${MGUID}
 
 ghe-migrator import ${REPOARCH} -g ${MGUID}
 ghe-migrator audit  -g ${MGUID}
