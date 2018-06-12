@@ -28,6 +28,15 @@ vi ./${REPONAME}/conflicts.csv
 - map the remaining ids to default github ids - these ids dont have a corresponding ldap id
 ghe-migrator map -i ./${REPONAME}/conflicts.csv -g ${MGUID}
 
+
+-final conflict checks
+rm ./${REPONAME}/conflicts.csv 
+ghe-migrator conflicts -g ${MGUID} >  ./${REPONAME}/conflicts.csv
+
+verify the conflicts file and correct the mapping
+vi ./${REPONAME}/conflicts.csv
+
+
 ghe-migrator import ${REPOARCH} -g ${MGUID}
 ghe-migrator audit  -g ${MGUID}
 ghe-migrator unlock -g  ${MGUID}
@@ -41,4 +50,4 @@ curl -k -u ghe-XXXX:CCCCC7c520c13a06153497463afe0 -X POST https://gheldap.us01.o
 curl -k -u ghe-XXXX:CCCCC79e5eb000f7c520c13a06153497463afe0 -X POST https://gheldap.us01.ooa.sttgts.com/api/v3/admin/ldap/users/dralhan/sync
 
 
-`
+```
