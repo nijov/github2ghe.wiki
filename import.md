@@ -18,5 +18,13 @@ ghe-migrator import ${REPOARCH} -g ${MGUID}
 ghe-migrator audit  -g ${MGUID}
 ghe-migrator unlock -g  ${MGUID}
 
-
 ghe-migrator audit -m user -g ${MGUID} > users.csv
+
+sync user with LDAP
+-------------------------------
+curl -k -u ghe-XXXX:CCCCC7c520c13a06153497463afe0 -X POST https://gheldap.us01.ooa.sttgts.com/api/v3/admin/ldap/users/agkannachankudy/sync
+
+curl -k -u ghe-XXXX:CCCCC79e5eb000f7c520c13a06153497463afe0 -X POST https://gheldap.us01.ooa.sttgts.com/api/v3/admin/ldap/users/dralhan/sync
+
+
+
